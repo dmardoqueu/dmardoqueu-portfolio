@@ -1,0 +1,36 @@
+---
+title: "Como construí este portfólio"
+description: "Os bastidores técnicos e de design deste site: Next.js 16, React Server Components, Tailwind v4, motion com propósito e um design system chamado Afterglow."
+date: "2026-07-07"
+tags: ["nextjs", "design", "react", "performance"]
+---
+
+Este site é, ele mesmo, um estudo de caso. Aqui estão as decisões que o moldaram.
+
+## O conceito: Afterglow
+
+Antes de escrever qualquer código, defini uma direção de arte. A metáfora é o **terminal de fósforo âmbar** — os monitores monocromáticos dos anos 80, cuja luz quente persistia na tela. Preto quente como material, âmbar como única voz cromática, serifa editorial para os momentos humanos e monoespaçada para os momentos de máquina.
+
+Uma regra guiou tudo: **o âmbar nunca ocupa mais que ~5% da tela**. Hierarquia vem de tipografia e espaço, não de cor.
+
+## A stack
+
+- **Next.js 16 (App Router)** com React Server Components por padrão — JavaScript no cliente apenas onde há interação real.
+- **Tailwind CSS v4** com o design system inteiro declarado em `@theme` como CSS variables.
+- **Motion (Framer Motion 12)** para as animações de entrada e microinterações, com springs calibradas.
+- **MDX** para este blog, processado no servidor.
+- A seção do GitHub consome a API **em tempo de build com revalidação** — dados vivos, custo zero no cliente.
+
+## Motion com propósito
+
+Toda animação aqui obedece três regras:
+
+1. Só anima `transform`, `opacity` e `clip-path` — nada que cause reflow.
+2. `prefers-reduced-motion` desliga parallax, partículas, cursor customizado e efeitos de digitação.
+3. Cada movimento comunica algo: os reveals confirmam a direção do scroll, o loader estabelece a identidade, o hover dos cards responde ao toque.
+
+## Performance como restrição de design
+
+As metas eram Lighthouse 95+ em performance e 100 em acessibilidade, SEO e best practices. Isso influenciou decisões de design: o fundo de partículas usa um único canvas com `requestAnimationFrame` pausado fora do viewport; as thumbnails dos projetos são geradas por código (SVG), não imagens pesadas; as fontes carregam via `next/font` com zero layout shift.
+
+O código completo está no [meu GitHub](https://github.com/dmardoqueu).

@@ -1,0 +1,167 @@
+{
+  "name": "Diôgo Mardoqueu",
+  "fullName": "Diôgo Mardoqueu Bezerra de Melo",
+  "role": "Full Stack Developer",
+  "location": "João Pessoa — PB, Brasil",
+  "availability": "Disponível para novos projetos",
+  "heroLine1": "Interfaces que parecem",
+  "heroEmphasis": "inevitáveis",
+  "heroLine2": "sistemas que aguentam o mundo real.",
+  "heroSub": "Full Stack Developer com raízes em design. Construo produtos de ponta a ponta — do protótipo no Figma à API em produção — com passagem por HealthTech, EHR e produtos digitais.",
+  "about": {
+    "act1": {
+      "label": "O olho",
+      "title": "Antes do código, o design",
+      "body": "Quatro anos como designer gráfico vieram primeiro. Figma, Photoshop, tipografia, hierarquia — o hábito de perguntar \"como isso deveria se sentir?\" antes de \"como isso funciona?\". Esse repertório nunca foi embora: hoje ele é a razão de cada interface que construo começar pela experiência, não pelo framework."
+    },
+    "act2": {
+      "label": "As mãos",
+      "title": "O salto para a engenharia",
+      "body": "Entre 2022 e 2024, como freelancer, transformei layouts em produto: landing pages fiéis ao pixel, aplicações web em React e um app mobile completo em React Native — login, cadastro de materiais, geração de notas de venda e impressão. Foi onde aprendi que entregar é diferente de programar: cliente real, prazo real, produção real."
+    },
+    "act3": {
+      "label": "A responsabilidade",
+      "title": "Software do qual a saúde depende",
+      "body": "Na Medyes (2024–2026), entrei no setor onde bug não é inconveniente — é risco. Atuei na criação e evolução de plataformas de gestão clínica e prontuário eletrônico (EHR): APIs RESTful em Node.js e AdonisJS, modelagem em MySQL, interfaces complexas em Vue.js, integrações com prescrição digital (Memed) e assinatura eletrônica (Autentique), AWS S3 e Docker. Sistemas que médicos e pacientes usam todos os dias."
+    }
+  },
+  "timeline": [
+    { "year": "2020", "title": "Design gráfico", "detail": "Início dos 4 anos de atuação com design — Figma, Photoshop, CorelDraw." },
+    { "year": "2022", "title": "Primeiras entregas como dev", "detail": "Freelancer full stack: landing pages, aplicações React e app mobile em React Native com Expo e Node.js." },
+    { "year": "2024", "title": "HealthTech — Medyes", "detail": "Full Stack em plataformas de gestão clínica e EHR: AdonisJS, Vue.js, MySQL, AWS S3, Docker, Memed e Autentique." },
+    { "year": "2025", "title": "Graduação concluída", "detail": "Superior em Análise e Desenvolvimento de Sistemas — UNIPÊ, João Pessoa." },
+    { "year": "2026", "title": "Próximo capítulo", "detail": "Aprofundando arquitetura de software (DDD, Clean Architecture) e o ecossistema React/Next.js." }
+  ],
+  "experience": [
+    {
+      "company": "Medyes",
+      "role": "Desenvolvedor Full Stack",
+      "period": "2024 — 2026",
+      "location": "HealthTech · Brasil",
+      "highlights": [
+        "Criação e evolução de plataformas de gestão clínica e prontuário eletrônico (EHR)",
+        "APIs RESTful com Node.js e AdonisJS sobre MySQL, em arquitetura MVC",
+        "Interfaces responsivas e complexas com Vue.js, Vuex e Vuetify",
+        "Integrações com Memed (prescrição digital) e Autentique (assinatura eletrônica)",
+        "Infraestrutura com AWS S3 e orquestração via Docker"
+      ],
+      "stack": ["Node.js", "AdonisJS", "Vue.js", "MySQL", "AWS S3", "Docker"]
+    },
+    {
+      "company": "Freelancer",
+      "role": "Desenvolvedor Full Stack",
+      "period": "2022 — 2024",
+      "location": "Remoto",
+      "highlights": [
+        "Landing pages responsivas replicando interfaces do Figma com precisão de pixel",
+        "Aplicações web e mobile com React.js, React Native, TypeScript e Node.js",
+        "App mobile completo: login, cadastro de materiais, geração de notas de venda e impressão"
+      ],
+      "stack": ["React", "React Native", "TypeScript", "Node.js", "MongoDB", "MySQL"]
+    }
+  ],
+  "stack": [
+    {
+      "domain": "frontend",
+      "label": "Front-end",
+      "items": [
+        { "name": "TypeScript", "note": "linguagem padrão em tudo que escrevo" },
+        { "name": "React", "note": "ecossistema principal — hooks, React Query, RHF" },
+        { "name": "Next.js", "note": "App Router, Server Components, ISR" },
+        { "name": "Vue.js", "note": "2 anos em produção com Vuex e Vuetify" },
+        { "name": "Tailwind CSS", "note": "design systems utilitários" },
+        { "name": "JavaScript", "note": "a base de todo o resto" }
+      ]
+    },
+    {
+      "domain": "backend",
+      "label": "Back-end",
+      "items": [
+        { "name": "Node.js", "note": "APIs REST em produção" },
+        { "name": "AdonisJS", "note": "MVC em HealthTech" },
+        { "name": "NestJS", "note": "em aprofundamento" },
+        { "name": "Fastify", "note": "APIs enxutas com SOLID" },
+        { "name": "Prisma", "note": "ORM padrão nos projetos Node" },
+        { "name": "Java", "note": "fundamentos de OO" }
+      ]
+    },
+    {
+      "domain": "mobile",
+      "label": "Mobile",
+      "items": [
+        { "name": "React Native", "note": "app de vendas em produção" },
+        { "name": "Expo", "note": "build e distribuição" },
+        { "name": "Flutter", "note": "apps com GetX e Dart" },
+        { "name": "Dart" }
+      ]
+    },
+    {
+      "domain": "data",
+      "label": "Banco de dados",
+      "items": [
+        { "name": "MySQL", "note": "modelagem relacional em EHR" },
+        { "name": "PostgreSQL", "note": "com Prisma e PLpgSQL" },
+        { "name": "MongoDB", "note": "projetos mobile" },
+        { "name": "Supabase", "note": "auth, functions e Postgres gerenciado" }
+      ]
+    },
+    {
+      "domain": "cloud",
+      "label": "Cloud & DevOps",
+      "items": [
+        { "name": "AWS S3", "note": "armazenamento em produção" },
+        { "name": "Docker", "note": "ambientes e orquestração" },
+        { "name": "Vercel", "note": "deploy e edge" },
+        { "name": "Git & GitHub", "note": "fluxo diário, PRs e CI" }
+      ]
+    },
+    {
+      "domain": "quality",
+      "label": "Testes & Qualidade",
+      "items": [
+        { "name": "Vitest", "note": "unitários e E2E de API" },
+        { "name": "Playwright", "note": "E2E de interface" },
+        { "name": "Cypress", "note": "testes de aplicações modernas" },
+        { "name": "MSW", "note": "mocks de rede" }
+      ]
+    },
+    {
+      "domain": "design",
+      "label": "Design",
+      "items": [
+        { "name": "Figma", "note": "do wireframe ao design system" },
+        { "name": "Photoshop", "note": "4 anos de bagagem gráfica" },
+        { "name": "CorelDraw" },
+        { "name": "UI/UX", "note": "a ponte entre design e engenharia" }
+      ]
+    }
+  ],
+  "now": {
+    "studying": [
+      { "topic": "Domain-Driven Design", "detail": "implementando um fórum completo com agregados, eventos de domínio e subdomínios" },
+      { "topic": "NestJS", "detail": "arquitetura modular para APIs de larga escala" },
+      { "topic": "Inglês", "detail": "do intermediário ao avançado, com foco em comunicação técnica" }
+    ],
+    "roadmap": [
+      { "milestone": "Clean Architecture & DDD aplicados", "status": "in-progress" },
+      { "milestone": "Testes E2E como padrão em todos os projetos", "status": "in-progress" },
+      { "milestone": "AWS além do S3 — ECS, RDS, CloudFront", "status": "next" },
+      { "milestone": "Contribuições open source recorrentes", "status": "next" }
+    ]
+  },
+  "certificates": [
+    { "issuer": "CertiProf", "title": "Scrum Foundation Professional Certificate (SFPC)" },
+    { "issuer": "Rocketseat", "title": "React.js" },
+    { "issuer": "Rocketseat", "title": "Node.js" },
+    { "issuer": "Udemy", "title": "Figma — Design de interfaces do zero ao profissional" },
+    { "issuer": "Udemy", "title": "Desenvolvimento Web Completo + 20 projetos" },
+    { "issuer": "Udemy", "title": "Testes de aplicações modernas com Cypress" },
+    { "issuer": "Udemy", "title": "Flutter — Apps para Android e iOS" },
+    { "issuer": "One Bit Code", "title": "JavaScript I–VI, TypeScript, HTML5/CSS Moderno, Git & GitHub" }
+  ],
+  "languages": [
+    { "name": "Português", "level": "Nativo" },
+    { "name": "Inglês", "level": "Intermediário" },
+    { "name": "Espanhol", "level": "Intermediário" }
+  ]
+}

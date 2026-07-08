@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dmardoqueu.dev — Portfólio
 
-## Getting Started
+Portfólio de **Diôgo Mardoqueu**, Full Stack Developer. Design system próprio ("Afterglow" — fósforo âmbar sobre preto quente), construído como um produto digital completo.
 
-First, run the development server:
+> A concepção completa (direção de arte, paleta, tipografia, motion, UX, arquitetura) está em [`docs/DESIGN.md`](docs/DESIGN.md).
+
+## Stack
+
+- **Next.js 16** (App Router, Server Components, ISR) + **React 19** + **TypeScript**
+- **Tailwind CSS v4** (design tokens em `@theme` / OKLCH)
+- **Motion** (Framer Motion 12) — springs calibradas, `prefers-reduced-motion` respeitado
+- **MDX** (blog) · **React Hook Form + Zod** (formulários) · **Vercel Analytics + Speed Insights**
+
+## Rodando
 
 ```bash
+npm install
+cp .env.example .env.local   # preencha ADMIN_PASSWORD (e opcionais)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Funcionalidades
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Home com hero animada, projetos em destaque, storytelling, stack interativa, GitHub ao vivo, roadmap e contato
+- `/projects` com busca e filtros; estudo de caso por projeto (problema → solução → arquitetura → aprendizados)
+- `/blog` em MDX com SEO completo
+- **⌘K / Ctrl+K** — command palette com busca global · **Ctrl+`** — terminal interativo
+- `/admin` — CMS local: edita perfil, projetos e artigos sem tocar em código (grava em `src/content/`; na Vercel edite localmente e publique com `git push`)
+- Tema claro/escuro, cursor customizado, loading screen, 404 própria
+- SEO: Schema.org (Person, BlogPosting, SoftwareSourceCode), OG image dinâmica, sitemap, robots, canonical
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Conteúdo
 
-## Learn More
+Todo o conteúdo vive em `src/content/`:
 
-To learn more about Next.js, take a look at the following resources:
+- `profile.json` — textos do site (hero, sobre, timeline, stack, roadmap, certificados)
+- `projects.json` — estudos de caso (campos `todo` marcam o que falta completar)
+- `posts/*.mdx` — artigos do blog (`draft: true` esconde da listagem)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pendências (marcadas no código com TODO)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Confirmar slug do LinkedIn em `src/config/site.ts`
+- [ ] Trocar `site.url` pelo domínio final
+- [ ] Colocar o PDF do currículo em `public/cv-diogo-mardoqueu.pdf`
+- [ ] Revisar os campos `todo` em `src/content/projects.json`

@@ -1,0 +1,238 @@
+[
+  {
+    "slug": "pizzashop",
+    "title": "PizzaShop",
+    "tagline": "Dashboard de gestão para restaurantes",
+    "description": "Aplicação web completa para gerenciamento de pedidos de uma pizzaria: dashboard com métricas de receita, gestão de pedidos com filtros avançados, autenticação e perfil de loja.",
+    "category": "web",
+    "featured": true,
+    "year": "2025",
+    "stack": ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "React Query", "MSW", "Recharts", "Playwright"],
+    "problem": "Donos de restaurante precisam de visibilidade operacional em tempo real — receita do dia, pedidos pendentes, cancelamentos — mas a maioria das ferramentas do setor é pesada, cara e hostil ao usuário.",
+    "solution": "Um dashboard focado no fluxo real de operação: métricas de vendas com gráficos interativos, tabela de pedidos com filtros combináveis (status, cliente, ID), mudança de status em um clique e autenticação por magic link. Toda a camada de rede é mockada com MSW, permitindo desenvolvimento e testes E2E independentes do backend.",
+    "architecture": [
+      "SPA em React + Vite com roteamento via React Router",
+      "Estado de servidor inteiro em React Query — cache, invalidação e optimistic updates",
+      "MSW interceptando a rede: os mesmos mocks servem dev e os testes Playwright",
+      "Design system com Tailwind CSS + shadcn/ui e tema claro/escuro",
+      "Gráficos de receita com Recharts"
+    ],
+    "challenges": [
+      "Manter a tabela de pedidos consistente durante mudanças de status — resolvido com optimistic updates e invalidação seletiva de cache do React Query",
+      "Escrever testes E2E confiáveis sem backend real — o MSW se tornou a fonte de verdade da API"
+    ],
+    "learnings": [
+      "Estado de servidor e estado de cliente são problemas diferentes e merecem ferramentas diferentes",
+      "Mocks de rede bem estruturados aceleram o desenvolvimento em vez de atrasá-lo",
+      "Testes E2E com Playwright mudam a confiança com que se refatora"
+    ],
+    "github": "https://github.com/dmardoqueu/pizzashop-web",
+    "deploy": null,
+    "accentSeed": 1,
+    "todo": ["Adicionar screenshots reais em /public/projects/pizzashop", "Adicionar link de deploy se publicar"]
+  },
+  {
+    "slug": "jm-barbearia",
+    "title": "JM Barbearia",
+    "tagline": "Agendamento online para uma barbearia real",
+    "description": "Sistema completo de agendamento em produção, com domínio próprio: catálogo de 15 serviços com preço e duração, escolha de data e horário com disponibilidade real e regras de negócio da barbearia, e confirmação com dados do cliente.",
+    "category": "web",
+    "featured": true,
+    "year": "2026",
+    "stack": ["React", "Vite", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
+    "problem": "Uma barbearia com agenda cheia marcava tudo por mensagem: cada cliente exigia uma conversa para negociar horário, e a agenda vivia sujeita a conflitos, esquecimentos e horários perdidos fora dos dias de atendimento.",
+    "solution": "Um sistema de agendamento self-service em produção: o cliente escolhe o serviço no catálogo (com preço e duração transparentes), vê apenas os horários realmente disponíveis — respeitando os dias de atendimento da barbearia (quinta a sábado) e a duração de cada serviço — e confirma com seus dados. A agenda se preenche sozinha, sem vai-e-vem de mensagens.",
+    "architecture": [
+      "SPA em React + Vite com rota de agendamento por serviço (/agendar/:id)",
+      "Supabase como backend: PostgreSQL para serviços e agendamentos, com regras de acesso",
+      "Cálculo de disponibilidade cruzando dias de atendimento, duração do serviço e horários já ocupados",
+      "Catálogo de serviços orientado a dados — preços e duração editáveis sem deploy",
+      "Domínio próprio (jmbarbearia.co) com deploy contínuo na Vercel"
+    ],
+    "challenges": [
+      "Modelar disponibilidade de agenda de verdade: serviços de 30 a 120 minutos não podem se sobrepor, e os dias de atendimento limitam as janelas",
+      "Evitar conflito quando dois clientes tentam o mesmo horário — a persistência precisa ser a fonte única de verdade da agenda"
+    ],
+    "learnings": [
+      "Software em produção para negócio físico: o requisito real é a rotina do barbeiro, não a especificação",
+      "Supabase acelera a entrega, mas modelagem de agenda continua sendo o trabalho difícil",
+      "Produtos simples e focados (um fluxo, uma ação) são os que o cliente final realmente usa"
+    ],
+    "github": null,
+    "deploy": "https://jmbarbearia.co",
+    "image": "/projects/jmbarbearia.png",
+    "accentSeed": 2,
+    "todo": ["Confirmar ano de entrega e detalhes do backend (painel admin? notificações?)"]
+  },
+  {
+    "slug": "andre-vinicius-personal",
+    "title": "André Vinícius Personal",
+    "tagline": "Landing page de conversão para personal trainer",
+    "description": "Site profissional para um personal trainer real: página de conversão com prova social antes/depois, três planos de preço transparentes, FAQ e contato direto por WhatsApp com mensagem pré-preenchida — projetada para transformar visitante em aluno.",
+    "category": "web",
+    "featured": true,
+    "year": "2026",
+    "stack": ["Next.js", "React", "TypeScript", "Vercel"],
+    "problem": "Um personal trainer com alunos reais e resultados comprovados dependia só do Instagram para captar clientes: sem um lugar que centralizasse método, prova social e preços, cada interessado exigia uma conversa do zero — e muitos desistiam antes dela.",
+    "solution": "Uma landing page focada em um único objetivo: iniciar a conversa no WhatsApp. Cada seção reduz uma objeção — o método apresentado com certificações, transformações reais de alunos em antes/depois, planos com preços transparentes e FAQ. Todos os CTAs abrem o WhatsApp com mensagem pré-preenchida, eliminando a fricção do primeiro contato.",
+    "architecture": [
+      "Next.js com renderização estática — carregamento instantâneo em mobile, onde está o público",
+      "Otimização de imagens com next/image para as fotos de antes/depois em alta resolução",
+      "Deep links de WhatsApp com mensagem contextual pré-preenchida em todos os CTAs",
+      "SEO e social completos: metadata, Open Graph e Twitter Cards",
+      "Deploy contínuo na Vercel"
+    ],
+    "challenges": [
+      "Equilibrar densidade de prova social (fotos pesadas de antes/depois) com performance em conexões móveis",
+      "Escrever a página inteira na voz do cliente — copy de conversão é design tanto quanto o layout"
+    ],
+    "learnings": [
+      "Projeto de cliente real: o sucesso não é o Lighthouse, é o aluno novo que chega pelo WhatsApp",
+      "Reduzir opções aumenta conversão — a página inteira converge para uma única ação",
+      "A bagagem de design (hierarquia, contraste, ritmo) vale tanto quanto o código em páginas de conversão"
+    ],
+    "github": null,
+    "deploy": "https://andre-vinicius-personal.vercel.app",
+    "image": "/projects/andre-vinicius-personal.png",
+    "accentSeed": 3,
+    "todo": ["Confirmar ano de entrega e stack completa (Tailwind? outra lib?)"]
+  },
+  {
+    "slug": "gerador-planos-de-aula",
+    "title": "Gerador de Planos de Aula",
+    "tagline": "IA aplicada à educação, alinhada à BNCC",
+    "description": "Sistema que gera planos de aula completos e personalizados com IA — introdução lúdica, objetivo alinhado à BNCC, passo a passo da atividade e rubrica de avaliação — usando Google Gemini e Supabase.",
+    "category": "ai",
+    "featured": true,
+    "year": "2025",
+    "stack": ["JavaScript", "Google Gemini", "Supabase", "PostgreSQL", "HTML", "CSS"],
+    "problem": "Professores gastam horas montando planos de aula que precisam, por exigência legal, estar alinhados à Base Nacional Comum Curricular (BNCC) — um trabalho repetitivo, mas que exige estrutura pedagógica rigorosa.",
+    "solution": "Uma aplicação onde o professor descreve tema e faixa etária e recebe um plano completo estruturado em quatro blocos pedagógicos, gerado pela API do Google Gemini com prompts desenhados para respeitar a BNCC. Os planos ficam persistidos no Supabase, com autenticação e histórico por usuário.",
+    "architecture": [
+      "Front-end leve em JavaScript puro — sem framework, foco em performance",
+      "Supabase como backend completo: PostgreSQL, Auth e Functions",
+      "Integração com a Google Gemini API via prompts estruturados",
+      "Modelagem relacional dos planos com política de acesso por usuário (RLS)"
+    ],
+    "challenges": [
+      "Fazer a IA devolver estrutura pedagógica consistente exigiu engenharia de prompt iterativa com formato de saída rígido",
+      "Equilibrar custo e latência da API de IA com a experiência do professor"
+    ],
+    "learnings": [
+      "Engenharia de prompt é engenharia: formato de saída, casos extremos e validação importam",
+      "Supabase permite entregar um produto completo com autenticação e banco em dias",
+      "Restrições de domínio (BNCC) tornam o produto de IA melhor, não pior"
+    ],
+    "github": "https://github.com/dmardoqueu/gerador-planos-de-aula",
+    "deploy": "https://gerador-planos-de-aula-two.vercel.app",
+    "accentSeed": 4
+  },
+  {
+    "slug": "ignite-call",
+    "title": "Ignite Call",
+    "tagline": "Agendamento integrado ao Google Calendar",
+    "description": "Aplicação de agendamento full stack: usuários configuram sua disponibilidade, conectam o Google Calendar e compartilham um link público para que outras pessoas marquem compromissos direto na agenda.",
+    "category": "web",
+    "featured": false,
+    "year": "2025",
+    "stack": ["Next.js", "TypeScript", "Prisma", "NextAuth", "Google Calendar API", "React Hook Form", "Zod"],
+    "problem": "Marcar um horário por mensagem é um vai-e-vem de propostas e conflitos de agenda. Ferramentas como Calendly resolvem isso — construir uma do zero expõe toda a complexidade escondida: OAuth, fusos, disponibilidade e conflitos.",
+    "solution": "Fluxo completo de agendamento: onboarding em etapas com validação (React Hook Form + Zod), conexão OAuth com o Google via NextAuth, configuração de disponibilidade por dia da semana e página pública de agendamento que cria o evento direto no Google Calendar dos dois participantes.",
+    "architecture": [
+      "Next.js com API routes para o backend e Prisma sobre banco relacional",
+      "NextAuth com provider Google e escopos do Calendar",
+      "Cálculo de janelas de disponibilidade cruzando configuração do usuário com eventos existentes",
+      "Validação de ponta a ponta com Zod — do formulário à API"
+    ],
+    "challenges": [
+      "Trabalhar com datas, fusos e janelas de disponibilidade sem bugs de borda — a parte mais difícil de qualquer sistema de agenda",
+      "Gerenciar tokens OAuth de longa duração para criar eventos em nome do usuário"
+    ],
+    "learnings": [
+      "OAuth na prática: escopos, refresh tokens e consentimento incremental",
+      "Datas são o problema mais subestimado do desenvolvimento web",
+      "Validação compartilhada entre cliente e servidor elimina uma classe inteira de bugs"
+    ],
+    "github": "https://github.com/dmardoqueu/ignite-call",
+    "deploy": null,
+    "accentSeed": 5
+  },
+  {
+    "slug": "dt-money",
+    "title": "DT Money",
+    "tagline": "Controle financeiro com estado global bem resolvido",
+    "description": "Aplicação de controle financeiro para registrar entradas e saídas, com busca em tempo real, resumo calculado e formulários validados — um estudo de gerenciamento de estado e composição em React.",
+    "category": "web",
+    "featured": false,
+    "year": "2025",
+    "stack": ["React", "TypeScript", "Styled Components", "Context API", "React Hook Form", "Zod"],
+    "problem": "Registrar transações é trivial; manter resumo, listagem e filtros sincronizados sem re-renderizações desnecessárias e sem uma lib de estado pesada é o exercício real.",
+    "solution": "Estado global com Context API otimizada com selectors, formulários controlados com React Hook Form + Zod, busca com filtro em tempo real contra a API e componentes compostos com Styled Components e Radix para acessibilidade dos modais.",
+    "architecture": [
+      "Context API com hooks seletores para evitar re-render em cascata",
+      "Camada de dados isolada consumindo REST (JSON Server em dev)",
+      "Design tokens em Styled Components com tema tipado"
+    ],
+    "challenges": [
+      "Evitar que a busca re-renderizasse a árvore inteira — memoização e separação de contextos"
+    ],
+    "learnings": [
+      "Context API escala bem quando se pensa em granularidade de contexto",
+      "Acessibilidade de modais e forms é responsabilidade do dev, não do design"
+    ],
+    "github": "https://github.com/dmardoqueu/dt-money",
+    "deploy": null,
+    "accentSeed": 6
+  },
+  {
+    "slug": "greengrocer",
+    "title": "Greengrocer",
+    "tagline": "E-commerce mobile de hortifrúti em Flutter",
+    "description": "Aplicativo mobile de e-commerce de hortifrúti construído em Flutter: vitrine de produtos, carrinho, autenticação e fluxo de pedido, com gerenciamento de estado reativo.",
+    "category": "mobile",
+    "featured": false,
+    "year": "2023",
+    "stack": ["Flutter", "Dart", "GetX"],
+    "problem": "Explorar o desenvolvimento mobile multiplataforma além do React Native: entender como o Flutter resolve renderização, navegação e estado com uma abordagem própria.",
+    "solution": "Um e-commerce completo de ponta a ponta em Flutter — listagem com categorias, detalhe de produto, carrinho persistente e autenticação — usando GetX para estado, rotas e injeção de dependência.",
+    "architecture": [
+      "Widgets compostos com separação entre apresentação e controllers",
+      "GetX para estado reativo, navegação e DI",
+      "Modelagem das entidades de produto, carrinho e pedido em Dart"
+    ],
+    "challenges": [
+      "Aprender o modelo mental de widgets e o sistema de layout do Flutter vindo do React"
+    ],
+    "learnings": [
+      "Conhecer dois paradigmas mobile (React Native e Flutter) dá critério para escolher a ferramenta certa por projeto"
+    ],
+    "github": "https://github.com/dmardoqueu/greengrocer",
+    "deploy": null,
+    "accentSeed": 7,
+    "todo": ["Revisar descrição com detalhes reais do projeto"]
+  },
+  {
+    "slug": "template-saas",
+    "title": "Template SaaS",
+    "tagline": "Fundação pronta para produtos SaaS",
+    "description": "Template de SaaS em Next.js com autenticação e estrutura de assinatura, publicado na Vercel — a fundação reutilizável para tirar produtos do papel rapidamente.",
+    "category": "web",
+    "featured": false,
+    "year": "2025",
+    "stack": ["Next.js", "TypeScript", "Tailwind CSS"],
+    "problem": "Todo SaaS repete a mesma fundação: autenticação, cobrança, dashboard, landing. Reconstruir isso a cada ideia mata a ideia.",
+    "solution": "Um template com essa fundação resolvida e publicada, pronto para receber o domínio específico de cada produto.",
+    "architecture": [
+      "Next.js App Router com TypeScript",
+      "Deploy contínuo na Vercel"
+    ],
+    "challenges": [],
+    "learnings": [
+      "Templates próprios são um multiplicador: cada projeto novo começa no capítulo dois"
+    ],
+    "github": "https://github.com/dmardoqueu/template-saas",
+    "deploy": "https://template-saas-blush-alpha.vercel.app",
+    "accentSeed": 8,
+    "todo": ["Completar problema/solução/arquitetura com detalhes reais (auth? Stripe? mercado?)"]
+  }
+]

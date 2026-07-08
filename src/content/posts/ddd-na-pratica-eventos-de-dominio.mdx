@@ -1,0 +1,40 @@
+---
+title: "DDD na prática: o dia em que eventos de domínio fizeram sentido"
+description: "Como o padrão de eventos de domínio resolve o acoplamento entre subdomínios — com exemplos reais do meu projeto ddd-forum em TypeScript."
+date: "2026-07-01"
+tags: ["ddd", "typescript", "arquitetura", "backend"]
+draft: true
+---
+
+> **Rascunho** — artigo em desenvolvimento. Publique quando revisar.
+
+Quando um usuário escolhe a melhor resposta em um fórum, o autor dela deve ser notificado. Simples? A pergunta certa é: *quem* dispara essa notificação?
+
+Se o caso de uso `ChooseBestAnswer` chama diretamente o serviço de notificações, o subdomínio de fórum agora conhece o de notificações. Cada nova reação a esse evento aumenta o acoplamento.
+
+## A solução: eventos de domínio
+
+No [ddd-forum](https://github.com/dmardoqueu/ddd-forum), o agregado `Question` registra um `BestAnswerChosenEvent` quando a melhor resposta muda. O subdomínio de notificações **assina** esse evento. Nenhum dos dois conhece o outro — ambos conhecem apenas o contrato do evento.
+
+```ts
+// domínio de fórum: registra o fato
+question.addDomainEvent(new BestAnswerChosenEvent(question, answerId))
+
+// domínio de notificação: reage ao fato
+class OnBestAnswerChosen implements EventHandler {
+  setupSubscriptions() {
+    DomainEvents.register(
+      this.sendBestAnswerNotification.bind(this),
+      BestAnswerChosenEvent.name,
+    )
+  }
+}
+```
+
+O despacho acontece quando o agregado é persistido — o evento só existe se a mudança de fato aconteceu.
+
+## O que aprendi
+
+- Eventos de domínio não são sobre mensageria — são sobre **modelar fatos do negócio**.
+- O padrão só vale a pena quando existem pelo menos dois contextos; antes disso é cerimônia.
+- Testar ficou mais fácil: cada handler é testado isolado, com repositórios em memória.
