@@ -1,5 +1,38 @@
 [
   {
+    "slug": "luana-bezerra-vet",
+    "title": "Dra. Luana Bezerra",
+    "tagline": "Plataforma de atendimento veterinário domiciliar",
+    "description": "Site e sistema de agendamento em produção, com domínio próprio, para uma médica-veterinária domiciliar: landing de conversão, agendamento self-service com disponibilidade real gerida por painel admin, área do cliente, blog de conteúdo e integração com WhatsApp.",
+    "category": "web",
+    "featured": true,
+    "year": "2026",
+    "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "React Hook Form", "Zod", "Framer Motion", "Vercel"],
+    "problem": "Uma veterinária domiciliar em início de carreira dependia do boca a boca e do WhatsApp para tudo: cada agendamento era uma negociação manual de horário, sem um lugar que apresentasse serviços, área de atendimento e prova social — e sem controle centralizado da própria agenda.",
+    "solution": "Uma plataforma completa em produção: landing page que responde as objeções do tutor (serviços, como funciona, área de atendimento, FAQ, depoimentos), fluxo de agendamento self-service onde o cliente escolhe serviço, dia e horário conforme a disponibilidade real da veterinária, painel admin para ela gerir agenda e disponibilidade, área do cliente, blog educativo para SEO e CTAs de WhatsApp com mensagem pré-preenchida em todos os pontos de contato.",
+    "architecture": [
+      "Next.js App Router com Server Actions para agendamento, autenticação e operações do admin — sem camada de API separada",
+      "Supabase como backend: PostgreSQL para serviços, agendamentos e disponibilidade, com Auth via @supabase/ssr e middleware protegendo rotas",
+      "Painel admin com gestão de disponibilidade — a agenda pública reflete apenas janelas realmente abertas",
+      "Formulários com React Hook Form + Zod, validação compartilhada entre cliente e servidor",
+      "Blog e conteúdo orientados a dados (config central), com SEO completo: metadata, Open Graph, sitemap e robots",
+      "Deep links de WhatsApp contextuais e domínio próprio (luanabezerra.com.br) com deploy contínuo na Vercel"
+    ],
+    "challenges": [
+      "Modelar disponibilidade controlada pela profissional (janelas abertas no admin) em vez de grade fixa — a agenda pública precisa refletir a rotina real de deslocamento domiciliar",
+      "Equilibrar o fluxo self-service com o hábito do público de resolver tudo pelo WhatsApp — os dois caminhos coexistem sem competir"
+    ],
+    "learnings": [
+      "Produto para profissional autônomo é dois produtos em um: a vitrine que converte o tutor e a ferramenta que organiza o dia da profissional",
+      "Server Actions simplificam o fluxo de escrita (agendar, gerir agenda) sem a cerimônia de rotas de API",
+      "Copy na voz da cliente e prova social pesam tanto quanto a engenharia — o site vende o cuidado, o sistema entrega a agenda"
+    ],
+    "github": null,
+    "deploy": "https://www.luanabezerra.com.br",
+    "image": "/projects/luana-bezerra-vet.png",
+    "accentSeed": 9
+  },
+  {
     "slug": "pizzashop",
     "title": "PizzaShop",
     "tagline": "Dashboard de gestão para restaurantes",

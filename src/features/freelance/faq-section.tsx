@@ -17,7 +17,7 @@ export function FaqSection() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <SectionHeading
-            index="10"
+            index="09"
             label="FAQ"
             title={
               <>

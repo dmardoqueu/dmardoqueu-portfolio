@@ -9,7 +9,6 @@ import { ProcessSection } from "@/features/freelance/process-section";
 import { ShowcaseSection } from "@/features/freelance/showcase-section";
 import { FreelanceStackSection } from "@/features/freelance/stack-section";
 import { DifferentialsSection } from "@/features/freelance/differentials-section";
-import { TestimonialsSection } from "@/features/freelance/testimonials-section";
 import { JourneySection } from "@/features/freelance/journey-section";
 import { CalculatorSection } from "@/features/freelance/calculator-section";
 import { FaqSection } from "@/features/freelance/faq-section";
@@ -104,7 +103,6 @@ export default function ServicosPage() {
       <ShowcaseSection projects={projects} />
       <FreelanceStackSection domains={profile.stack as StackDomain[]} />
       <DifferentialsSection />
-      <TestimonialsSection />
       <JourneySection />
       <CalculatorSection />
       <FaqSection />

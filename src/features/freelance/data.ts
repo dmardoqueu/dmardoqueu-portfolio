@@ -399,20 +399,6 @@ export const journey: JourneyPhase[] = [
   },
 ];
 
-/* ---------- Depoimentos (carrossel pronto para avaliações futuras) ---------- */
-
-export interface Testimonial {
-  quote: string;
-  author: string;
-  role: string;
-}
-
-/**
- * Preencher conforme as avaliações reais chegarem — o carrossel na página
- * é ativado automaticamente quando este array tiver itens.
- */
-export const testimonials: Testimonial[] = [];
-
 /* ---------- Indicadores de confiança do hero ---------- */
 
 export const trustStats = [

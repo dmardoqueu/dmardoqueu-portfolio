@@ -83,7 +83,7 @@ export function QuoteFormSection() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr]">
           <div>
             <SectionHeading
-              index="11"
+              index="10"
               label="Contato"
               title={
                 <>

@@ -17,7 +17,7 @@ export function JourneySection() {
   return (
     <section aria-label="Linha do tempo do projeto" className="mx-auto max-w-[1200px] px-6 py-28 sm:py-36 lg:px-12">
       <SectionHeading
-        index="08"
+        index="07"
         label="Linha do tempo"
         title={
           <>
